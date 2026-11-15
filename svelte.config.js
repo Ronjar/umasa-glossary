@@ -11,7 +11,7 @@ const config = {
 	kit: {
 		adapter: adapter({ strict: false }),
 		prerender: {
-			entries: ['*', '/api/entries', '/api/meta', '/glossary'],
+			entries: ['*', '/api/entries', '/api/meta'],
 		},
 	}
 };

@@ -14,6 +14,8 @@ export interface Entry {
 	tags?: string[];
 	/** URL path segment: "subject/grade/slug" */
 	path: string;
+	/** Unique deterministic shortcode for quick access (e.g. "7cz9k") */
+	shortcode: string;
 }
 
 /** Available filter values extracted from all entries. */
