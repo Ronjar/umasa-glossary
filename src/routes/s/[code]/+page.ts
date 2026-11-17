@@ -12,7 +12,7 @@ export const load: PageLoad = ({ params }) => {
 	const targetPath = getPathForShortcode(params.code);
 
 	if (targetPath) {
-		redirect(308, `/glossary/${targetPath}`);
+		redirect(308, `/g/${targetPath}`);
 	}
 
 	error(404, `Shortcode "${params.code}" wurde nicht gefunden.`);

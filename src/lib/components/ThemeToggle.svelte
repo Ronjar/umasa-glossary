@@ -21,7 +21,7 @@
 </script>
 
 <label class="btn btn-ghost btn-circle swap swap-rotate p-4" role="form" aria-label="Toggle theme">
-  <input type="checkbox" class="theme-controller" bind:checked onchange={toggleTheme} value="winter" aria-label="Light / Dark theme toggle" />
+  <input type="checkbox" class="theme-controller" bind:checked onchange={toggleTheme} value="retro" aria-label="Light / Dark theme toggle" />
 
    <Moon 
     class="swap-on w-6 h-6 fill-current"
