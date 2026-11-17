@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { goto } from "$app/navigation";
     import SearchListItem from "$lib/components/SearchListItem.svelte";
     import type { Entry } from "$lib/types.js";
 
@@ -31,16 +32,20 @@
 
     let filteredEntries = $derived.by(() => {
         const query = searchQuery.toLowerCase().trim();
+        const cleanQuery = query.startsWith("#") ? query.slice(1) : query;
+
         return entries
             .filter((entry) => {
                 const matchesQuery =
-                    !query ||
-                    entry.title.toLowerCase().includes(query) ||
+                    !cleanQuery ||
+                    entry.title.toLowerCase().includes(cleanQuery) ||
                     (entry.description &&
-                        entry.description.toLowerCase().includes(query)) ||
+                        entry.description.toLowerCase().includes(cleanQuery)) ||
+                    (entry.shortcode &&
+                        entry.shortcode.toLowerCase().includes(cleanQuery)) ||
                     (entry.tags &&
                         entry.tags.some((t) =>
-                            t.toLowerCase().includes(query),
+                            t.toLowerCase().includes(cleanQuery),
                         ));
 
                 const matchesSubject =
@@ -51,6 +56,20 @@
                 return matchesQuery && matchesSubject && matchesGrade;
             })
             .sort((a, b) => a.title.localeCompare(b.title, "de"));
+    });
+
+    $effect(() => {
+        const trimmed = searchQuery.trim();
+        if (trimmed.startsWith("#") && trimmed.length === 4) {
+            const code = trimmed.slice(1).toLowerCase();
+            const target = entries.find(
+                (e) => e.shortcode.toLowerCase() === code,
+            );
+            if (target) {
+                searchQuery = "";
+                goto(`/g/${target.path}`);
+            }
+        }
     });
 
     function selectSubject(subject: string) {
@@ -87,7 +106,7 @@
     <div class="space-y-4 mb-8">
         <input
             type="text"
-            placeholder="Nach Begriffen oder Beschreibungen suchen..."
+            placeholder="Nach Begriffen suchen oder #code eingeben (z. B. #4pm)..."
             bind:value={searchQuery}
             class="input input-bordered w-full text-base"
         />
@@ -170,7 +189,6 @@
                         <li>
                             <button
                                 type="button"
-                                popovertargetaction="hide"
                                 class={selectedGrade === grade ? "active" : ""}
                                 onclick={() => selectGrade(grade)}
                             >
