@@ -1,18 +1,17 @@
 import { error } from '@sveltejs/kit';
-import { generateShortcode } from '$lib/shortcode.js';
+import { getAllEntryPaths, getShortcodeForPath } from '$lib/shortcode.js';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = true;
 
 export const entries: EntryGenerator = () => {
-	const modules = import.meta.glob('/src/glossary/*/*/*.{md,mdx,svx}');
-	return Object.keys(modules).map((file) => {
-		const parts = file.split('/');
-		const filename = parts[parts.length - 1];
-		const slug = filename.replace(/\.(md|mdx|svx)$/, '');
-		const grade = parts[parts.length - 2];
-		const subject = parts[parts.length - 3];
-		return { subject, grade, slug };
+	return getAllEntryPaths().map((entryPath) => {
+		const parts = entryPath.split('/');
+		return {
+			subject: parts[0],
+			grade: parts[1],
+			slug: parts[2]
+		};
 	});
 };
 
@@ -20,11 +19,12 @@ export const load: PageLoad = async ({ params }) => {
 	try {
 		const site = await import(`../../../../../glossary/${params.subject}/${params.grade}/${params.slug}.md`);
 		const entryPath = `${params.subject}/${params.grade}/${params.slug}`;
+		const shortcode = getShortcodeForPath(entryPath) ?? '';
 
 		return {
 			content: site.default,
 			meta: site.metadata,
-			shortcode: generateShortcode(entryPath),
+			shortcode,
 			path: entryPath
 		};
 	} catch (e) {

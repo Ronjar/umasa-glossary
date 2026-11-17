@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Entry, GlossaryMeta } from '$lib/types.js';
-import { generateShortcode, validateAndMapShortcodes } from '$lib/shortcode.js';
+import { getShortcodeForPath } from '$lib/shortcode.js';
 
 const GLOSSARY_DIR = path.join(process.cwd(), 'src', 'glossary');
 const EXTENSIONS = ['.md', '.mdx', '.svx'];
@@ -69,7 +69,7 @@ function scanGradeDir(dir: string, subject: string, grade: string): Entry[] {
 				description: meta.description as string | undefined,
 				tags: meta.tags as string[] | undefined,
 				path: entryPath,
-				shortcode: generateShortcode(entryPath)
+				shortcode: getShortcodeForPath(entryPath) ?? ''
 			};
 		});
 }
@@ -106,16 +106,8 @@ export function getEntries(): Entry[] {
 		}
 	}
 
-	validateAndMapShortcodes(entries);
 	_cache = entries;
 	return entries;
-}
-
-/** Return entry matching the given shortcode (case-insensitive). */
-export function getEntryByShortcode(code: string): Entry | undefined {
-	const entries = getEntries();
-	const normalized = code.trim().toLowerCase();
-	return entries.find((e) => e.shortcode.toLowerCase() === normalized);
 }
 
 /** Return deduplicated, sorted lists of available subjects and grades. */
