@@ -14,7 +14,7 @@
 				{entry.title}
 			</h2>
 			{#if entry.shortcode}
-				<span class="badge badge-outline font-mono text-xs text-base-content/60 shrink-0">
+				<span class="badge badge-dash font-mono text-xs text-base-content/60 shrink-0">
 					#{entry.shortcode}
 				</span>
 			{/if}
@@ -27,7 +27,7 @@
 		{/if}
 
 		<div class="flex flex-wrap items-center gap-2 pt-2">
-			<span class="badge badge-secondary badge-sm font-medium">{entry.subject}</span>
+			<span class="badge badge-primary badge-sm font-medium">{entry.subject}</span>
 			<span class="badge badge-accent badge-sm font-medium">Klasse {entry.grade}</span>
 			{#if entry.tags && entry.tags.length > 0}
 				{#each entry.tags as tag}

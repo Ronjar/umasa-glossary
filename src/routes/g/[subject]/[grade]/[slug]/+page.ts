@@ -25,7 +25,11 @@ export const load: PageLoad = async ({ params }) => {
 			content: site.default,
 			meta: site.metadata,
 			shortcode,
-			path: entryPath
+			path: entryPath,
+			details: {
+				subject: params.subject,
+				grade: params.grade
+			}
 		};
 	} catch (e) {
 		error(404, `Could not find ${params.slug}`);
