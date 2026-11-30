@@ -2,6 +2,8 @@
 	import "./layout.css";
 	import ThemeToggle from "$lib/components/ThemeToggle.svelte";
 	import favicon from "$lib/assets/favicon.svg";
+  import { Scroll } from '@lucide/svelte';
+    import Info from "$lib/components/Info.svelte";
 
 	let { children } = $props();
 </script>
@@ -16,6 +18,7 @@
 			<a class="btn btn-ghost text-xl" href="/">Startseite</a>
 		</div>
 		<div class="menu menu-horizontal gap-2 align-center justify-center">
+			<Info />
 			<ThemeToggle />
 		</div>
 	</div>

@@ -20,8 +20,8 @@
   }
 </script>
 
-<label class="btn btn-ghost btn-circle swap swap-rotate p-4" role="form" aria-label="Toggle theme">
-  <input type="checkbox" class="theme-controller" bind:checked onchange={toggleTheme} value="retro" aria-label="Light / Dark theme toggle" />
+<label class="btn btn-ghost btn-circle swap swap-rotate p-4 tooltip tooltip-end tooltip-bottom" role="form" aria-label="Farbthema wechseln" data-tip="Farbthema wechseln">
+  <input type="checkbox" class="theme-controller" bind:checked onchange={toggleTheme} value="fantasy" aria-label="Light / Dark theme toggle" />
 
    <Moon 
     class="swap-on w-6 h-6 fill-current"

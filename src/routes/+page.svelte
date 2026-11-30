@@ -99,7 +99,7 @@
     <header class="mb-8">
         <h1 class="text-4xl font-extrabold tracking-tight">Glossar</h1>
         <p class="text-base-content/60 mt-2 text-lg">
-            Übersicht aller Glossareinträge nach Fach und Klassenstufe.
+            Aller Glossareinträge nach Fach und Klassenstufe.
         </p>
     </header>
 

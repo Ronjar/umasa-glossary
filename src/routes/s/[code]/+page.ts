@@ -15,5 +15,5 @@ export const load: PageLoad = ({ params }) => {
 		redirect(308, `/g/${targetPath}`);
 	}
 
-	error(404, `Shortcode "${params.code}" wurde nicht gefunden.`);
+	error(404, `${params.code}`);
 };
