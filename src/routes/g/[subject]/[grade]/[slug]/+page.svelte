@@ -66,14 +66,14 @@
 		</h1>
 		<p class="text-sm text-base-content/70">
 			<span class="badge badge-primary">{data.details.subject}</span><span
-				class="badge badge-accent ml-1">Klasse {data.details.grade}</span
+				class="badge badge-accent ml-2">Klasse {data.details.grade}</span
 			>{#if data.meta.tags && data.meta.tags.length > 0}
 				{#each data.meta.tags as word}
-					<span class="badge badge-neutral ml-1">{word.trim()}</span>
+					<span class="badge badge-neutral ml-2">{word.trim()}</span>
 				{/each}
 			{/if}
 		</p>
-		<div class="prose mt-8">
+		<div class="prose max-w-none mt-8">
 			<data.content />
 		</div>
 	</main>

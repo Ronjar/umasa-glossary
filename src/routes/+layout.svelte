@@ -1,9 +1,8 @@
 <script lang="ts">
 	import "./layout.css";
-	import ThemeToggle from "$lib/components/ThemeToggle.svelte";
+	import '@twinkleplop/theme-material';
 	import favicon from "$lib/assets/favicon.svg";
-  import { Scroll } from '@lucide/svelte';
-    import Info from "$lib/components/Info.svelte";
+    import Settings from "$lib/components/Settings.svelte";
 
 	let { children } = $props();
 </script>
@@ -18,8 +17,9 @@
 			<a class="btn btn-ghost text-xl" href="/">Startseite</a>
 		</div>
 		<div class="menu menu-horizontal gap-2 align-center justify-center">
-			<Info />
-			<ThemeToggle />
+			<div class="tooltip tooltip-bottom tooltip-end" data-tip="Einstellungen">
+			<Settings/>
+			</div>
 		</div>
 	</div>
 	{@render children()}

@@ -27,8 +27,8 @@
 		{/if}
 
 		<div class="flex flex-wrap items-center gap-2 pt-2">
-			<span class="badge badge-primary badge-sm font-medium">{entry.subject}</span>
-			<span class="badge badge-accent badge-sm font-medium">Klasse {entry.grade}</span>
+			<span class="badge badge-primary badge-sm text-xs">{entry.subject}</span>
+			<span class="badge badge-accent badge-sm text-xs">Klasse {entry.grade}</span>
 			{#if entry.tags && entry.tags.length > 0}
 				{#each entry.tags as tag}
 					<span class="badge badge-ghost badge-sm text-xs">{tag}</span>
