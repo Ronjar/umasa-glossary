@@ -1,13 +1,9 @@
 import adapter from "@sveltejs/adapter-static";
-import { mdsvex } from "mdsvex";
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import mdsvexConfig from './mdsvex.config.mjs';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	extensions: [".svelte", ".svx", ".md", ".mdx"],
-	preprocess: [vitePreprocess(), mdsvex(mdsvexConfig)],
-
+	preprocess: vitePreprocess(),
 	kit: {
 		adapter: adapter({ strict: false }),
 		prerender: {

@@ -2,6 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { syncShortcodes } from './src/lib/server/shortcodes';
+import { mdsvex } from "mdsvex";
+import mdsvexConfig from './mdsvex.config.mjs';
 
 function shortcodeSyncPlugin(): Plugin {
 	return {
@@ -16,12 +18,8 @@ function shortcodeSyncPlugin(): Plugin {
 }
 
 export default defineConfig({
-	server: {
-		fs: {
-			allow: ['site'], // Verzeichnis erlauben
-		},
-	},
 	plugins: [
+		mdsvex(mdsvexConfig),
 		shortcodeSyncPlugin(),
 		tailwindcss(),
 		sveltekit()
